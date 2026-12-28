@@ -114,6 +114,21 @@
           <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-xs hdr-cc3 inline-block"></span>CC3</span>
         </div>
 
+        <span id="role-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-extrabold border bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700">
+          <i id="role-icon" data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span id="role-label">VIEWER</span>
+        </span>
+
+        <button id="btn-editor-lock" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-2xs cursor-pointer transition">
+          <i id="lock-btn-icon" data-lucide="lock-open" class="w-3.5 h-3.5"></i>
+          <span id="lock-btn-label">Unlock Edit</span>
+        </button>
+
+        <button id="btn-open-sync" type="button" title="Real-Time Sync &amp; Lock Settings" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold shadow-2xs cursor-pointer transition">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span class="hidden sm:inline">Live Sync</span>
+        </button>
+
         <button id="btn-toggle-display" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold shadow-2xs cursor-pointer transition">
           <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
           <span id="display-mode-label">Display</span>
@@ -153,6 +168,13 @@
 
     <!-- Tab 1: Route Display Board -->
     <div id="tab-panel-board" class="space-y-3">
+    <div id="viewer-banner" class="hidden rounded-lg border border-amber-400/70 bg-amber-50/90 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 px-3 py-1.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="eye" class="w-3.5 h-3.5 shrink-0"></i>
+        <span id="viewer-banner-text">Read-Only Viewer Mode — live updates appear automatically when the authorized editor makes changes.</span>
+      </div>
+      <span id="active-editor-pill" class="text-[11px] font-mono-num px-2 py-0.5 rounded bg-amber-200/70 dark:bg-amber-900/60">No active editor</span>
+    </div>
     <!-- 1. Quick Entry Form (Hidden in Display Mode) -->
     <section id="entry-section" class="rounded-lg border border-slate-300 dark:border-slate-800 bg-white/92 dark:bg-slate-900/88 backdrop-blur-sm shadow-md p-3">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -170,7 +192,7 @@
       <form id="heat-entry-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-end" autocomplete="off">
         <div class="lg:col-span-2">
           <label for="input-heat-id" class="block text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1">Heat No</label>
-          <input id="input-heat-id" type="text" required placeholder="e.g. 7871 → A2A7871" class="w-full h-8 px-2.5 rounded border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono-num font-bold focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="input-heat-id" type="text" required placeholder="" class="w-full h-8 px-2.5 rounded border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono-num font-bold focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
 
         <div class="lg:col-span-2">
@@ -196,7 +218,7 @@
 
         <div class="lg:col-span-1">
           <label for="input-seq" class="block text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1">Seq No</label>
-          <input id="input-seq" type="number" min="1" step="1" required placeholder="6" class="w-full h-8 px-2 rounded border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono-num font-bold focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="input-seq" type="number" min="1" step="1" required placeholder="" class="w-full h-8 px-2 rounded border border-slate-400 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono-num font-bold focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
 
         <div class="lg:col-span-2 flex gap-1.5">
@@ -233,6 +255,11 @@
       </div>
 
       <div class="xl:col-span-1 border border-slate-400 dark:border-slate-700 bg-white/92 dark:bg-slate-900/88 backdrop-blur-sm shadow-md overflow-hidden">
+        <div class="hdr-navy px-2 py-1.5 text-[11px] font-bold text-center whitespace-nowrap">Heat for CASOB</div>
+        <div id="queue-CASOB" class="queue-box p-1.5 space-y-1 text-xs font-mono-num font-bold bg-slate-50 dark:bg-slate-950"></div>
+      </div>
+
+      <div class="xl:col-span-1 border border-slate-400 dark:border-slate-700 bg-white/92 dark:bg-slate-900/88 backdrop-blur-sm shadow-md overflow-hidden">
         <div class="hdr-cc1 px-2 py-1.5 text-[11px] font-bold text-center whitespace-nowrap">Heat for CC1</div>
         <div id="queue-C1" class="queue-box p-1.5 space-y-1 text-xs font-mono-num font-bold bg-cyan-50/70 dark:bg-cyan-950/35"></div>
       </div>
@@ -248,10 +275,10 @@
       </div>
 
       <!-- Mini Caster Running Summary Table (top-right maroon box in reference) -->
-      <div class="col-span-2 sm:col-span-4 xl:col-span-5 border border-slate-400 dark:border-slate-700 bg-white/92 dark:bg-slate-900/88 backdrop-blur-sm shadow-md overflow-hidden">
-        <div class="hdr-maroon px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
-          <span>Caster Running Sequence Summary</span>
-          <span class="font-normal opacity-90">Click ± or edit seq directly</span>
+      <div class="col-span-2 sm:col-span-4 xl:col-span-4 border border-slate-400 dark:border-slate-700 bg-white/92 dark:bg-slate-900/88 backdrop-blur-sm shadow-md overflow-hidden">
+        <div class="hdr-maroon px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider flex items-center justify-between gap-2">
+          <span class="truncate">Caster Running Seq Summary</span>
+          <span class="font-normal opacity-90 shrink-0">Edit ±</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-[11px] border-collapse">
@@ -474,6 +501,97 @@
       </div>
     </div>
   </div>
+  <!-- Editor PIN Unlock Modal -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <form id="pin-form" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl max-w-sm w-full p-5 space-y-3.5" autocomplete="off">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+          <span>Unlock Editor Mode</span>
+        </h3>
+        <button id="pin-close" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer text-lg leading-none">×</button>
+      </div>
+      <p id="pin-lock-warning" class="hidden text-xs p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 font-medium"></p>
+      <p class="text-xs text-slate-600 dark:text-slate-300">Only <strong>1 authorized editor</strong> should unlock at a time. All other screens stay in live Read-Only Viewer Mode.</p>
+      <div>
+        <label for="input-editor-name" class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Editor / Station Name</label>
+        <input id="input-editor-name" type="text" placeholder="e.g. SMS Control Desk" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-600" />
+      </div>
+      <div>
+        <label for="input-editor-pin" class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Editor PIN (Default: 1234)</label>
+        <input id="input-editor-pin" type="password" required placeholder="Enter PIN" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono-num font-bold focus:outline-none focus:ring-2 focus:ring-blue-600" />
+      </div>
+      <label id="force-takeover-wrap" class="hidden items-center gap-2 text-xs text-rose-700 dark:text-rose-300 font-semibold cursor-pointer">
+        <input id="chk-force-takeover" type="checkbox" class="rounded border-rose-400" />
+        <span>Force-takeover lock from active editor</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="pin-cancel" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer">Cancel</button>
+        <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold cursor-pointer">Unlock Editing</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Live Sync Settings Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl max-w-lg w-full p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold flex items-center gap-2">
+          <i data-lucide="radio" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          <span>Real-Time Multi-Screen Sync</span>
+        </h3>
+        <button id="sync-close" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer text-lg leading-none">×</button>
+      </div>
+
+      <div id="sync-status-box" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs space-y-1">
+        <div class="font-bold flex items-center gap-2">
+          <span id="sync-modal-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+          <span id="sync-modal-status">Local Mode (Same-PC Browser Tabs Synced)</span>
+        </div>
+        <p class="text-slate-500 dark:text-slate-400 text-[11px]">To sync across multiple computers &amp; shop-floor TVs in real time, paste your free <strong>Firebase Realtime Database URL</strong> below.</p>
+      </div>
+
+      <form id="sync-settings-form" class="space-y-3" autocomplete="off">
+        <div>
+          <label for="input-firebase-url" class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Firebase Realtime Database URL</label>
+          <input id="input-firebase-url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono-num focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="input-firebase-auth" class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">DB Auth Token (Optional)</label>
+            <input id="input-firebase-auth" type="password" placeholder="Optional secret / token" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono-num focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label for="input-settings-pin" class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Change Editor PIN</label>
+            <input id="input-settings-pin" type="password" placeholder="Current: 1234" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono-num focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button id="btn-copy-viewer-link" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i>Copy Viewer Link
+          </button>
+          <div class="flex gap-2">
+            <button id="btn-disconnect-sync" type="button" class="px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">Disconnect</button>
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">Save &amp; Connect</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Firebase Setup (2 mins)</span>
+          <button id="btn-copy-rules" type="button" class="text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">Copy Rules</button>
+        </div>
+        <ol class="text-[11px] text-slate-600 dark:text-slate-400 list-decimal pl-4 space-y-0.5">
+          <li>Go to <strong>console.firebase.google.com</strong> → create project → <strong>Realtime Database</strong>.</li>
+          <li>Paste the database URL above, click <strong>Save &amp; Connect</strong>, then share this hosted link.</li>
+          <li>All viewers open in <strong>Read-Only Viewer Mode</strong>; only the 1 person with the Editor PIN can edit.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Exact Master Data extracted from plaN.xlsm.xlsx (Master Sheet)
@@ -518,7 +636,12 @@
     ];
 
     const STORAGE_KEY = 'sms_route_display_v1';
+    const SYNC_CONFIG_KEY = 'sms_route_sync_cfg_v1';
     const MIN_ARCHIVE_SLOTS = 180;
+    const SESSION_ID = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const LOCK_TTL_MS = 45000;
+    const HEARTBEAT_MS = 15000;
+    const DEFAULT_EDITOR_PIN = '1234';
 
     function getDefaultState() {
       return {
@@ -541,10 +664,342 @@
     }
 
     let state = loadState();
+    let syncConfig = loadSyncConfig();
+    let isEditor = false;
+    let activeEditorLock = null;
+    let firebaseConnected = false;
+    let syncEventSource = null;
+    let pollTimer = null;
+    let heartbeatTimer = null;
+    let broadcastChannel = null;
+    let applyingRemote = false;
+
     let activeCasterFilter = 'ALL';
     let activeMainTab = 'board';
     let editingHeatId = null;
     let pendingConfirmFn = null;
+
+    function loadSyncConfig() {
+      let cfg = { firebaseUrl: '', authToken: '', editorPin: DEFAULT_EDITOR_PIN, operatorName: 'SMS Control Desk' };
+      try {
+        const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (raw) cfg = { ...cfg, ...JSON.parse(raw) };
+      } catch (e) {}
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const dbParam = params.get('db');
+        if (dbParam && /^https:\/\//.test(dbParam)) {
+          cfg.firebaseUrl = dbParam.replace(/\/+$/, '');
+        }
+      } catch (e) {}
+      return cfg;
+    }
+
+    function saveSyncConfig() {
+      try { localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig)); } catch (e) {}
+    }
+
+    function getFirebaseEndpoint(path = '') {
+      const base = String(syncConfig.firebaseUrl || '').trim().replace(/\/+$/, '');
+      if (!base) return null;
+      const suffix = path ? `/${path}.json` : '.json';
+      const auth = syncConfig.authToken ? `?auth=${encodeURIComponent(syncConfig.authToken)}` : '';
+      return `${base}/tsk_sms_route_display${suffix}${auth}`;
+    }
+
+    function isLockActive(lock) {
+      return lock && lock.sessionId && Number(lock.expiresAt) > Date.now();
+    }
+
+    function isLockedByOther() {
+      return isLockActive(activeEditorLock) && activeEditorLock.sessionId !== SESSION_ID;
+    }
+
+    function canEdit() {
+      return isEditor;
+    }
+
+    function requireEditor() {
+      if (!canEdit()) {
+        showToast('Read-Only Viewer Mode. Click "Unlock Edit" with the Editor PIN to make changes.', 'warning');
+        return false;
+      }
+      return true;
+    }
+
+    async function pushStateToCloud() {
+      if (applyingRemote || !canEdit()) return;
+      // Same-PC multi-tab instant sync
+      if (broadcastChannel) {
+        try {
+          broadcastChannel.postMessage({ type: 'STATE_UPDATE', payload: state, sender: SESSION_ID });
+        } catch (e) {}
+      }
+      const url = getFirebaseEndpoint('data');
+      if (!url) return;
+      try {
+        const res = await fetch(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            casterSeq: state.casterSeq,
+            activePlan: state.activePlan,
+            savedHeats: state.savedHeats,
+            masterGrades: state.masterGrades,
+            masterRoutes: state.masterRoutes,
+            lastSavedAt: state.lastSavedAt,
+            updatedAt: Date.now()
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        firebaseConnected = true;
+        updateSyncUI();
+      } catch (e) {
+        firebaseConnected = false;
+        updateSyncUI();
+      }
+    }
+
+    async function writeEditorLock(lockObj) {
+      const url = getFirebaseEndpoint('editorLock');
+      activeEditorLock = lockObj;
+      if (broadcastChannel) {
+        try {
+          broadcastChannel.postMessage({ type: 'LOCK_UPDATE', payload: lockObj, sender: SESSION_ID });
+        } catch (e) {}
+      }
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(lockObj)
+        });
+      } catch (e) {}
+    }
+
+    function applyRemoteData(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      applyingRemote = true;
+      try {
+        if (remote.casterSeq) {
+          state.casterSeq = {
+            C1: Number(remote.casterSeq.C1) || 0,
+            C2: Number(remote.casterSeq.C2) || 0,
+            C3: Number(remote.casterSeq.C3) || 0
+          };
+        }
+        if (Array.isArray(remote.activePlan)) state.activePlan = remote.activePlan;
+        if (Array.isArray(remote.savedHeats)) state.savedHeats = remote.savedHeats;
+        if (Array.isArray(remote.masterGrades) && remote.masterGrades.length) state.masterGrades = remote.masterGrades;
+        if (Array.isArray(remote.masterRoutes) && remote.masterRoutes.length) state.masterRoutes = remote.masterRoutes;
+        if (remote.lastSavedAt) state.lastSavedAt = remote.lastSavedAt;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderAll();
+      } finally {
+        applyingRemote = false;
+      }
+    }
+
+    async function fetchCloudSnapshot() {
+      const url = getFirebaseEndpoint('');
+      if (!url) return;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        firebaseConnected = true;
+        if (payload && payload.editorLock !== undefined) {
+          activeEditorLock = payload.editorLock;
+          if (isEditor && isLockedByOther()) {
+            isEditor = false;
+            stopHeartbeat();
+            showToast(`Editor lock taken over by ${activeEditorLock.label || 'another desk'}. Switched to Viewer Mode.`, 'warning');
+          }
+        }
+        if (payload && payload.data && !canEdit()) {
+          applyRemoteData(payload.data);
+        } else if (payload && payload.data && canEdit() && (!state.activePlan.length && !state.savedHeats.length)) {
+          applyRemoteData(payload.data);
+        }
+        updateSyncUI();
+      } catch (e) {
+        firebaseConnected = false;
+        updateSyncUI();
+      }
+    }
+
+    function connectRealtimeSync() {
+      disconnectRealtimeSync();
+      // Setup BroadcastChannel for same-PC instant tab sync
+      if (typeof BroadcastChannel !== 'undefined' && !broadcastChannel) {
+        try {
+          broadcastChannel = new BroadcastChannel('tsk_sms_route_sync');
+          broadcastChannel.onmessage = (ev) => {
+            const msg = ev.data;
+            if (!msg || msg.sender === SESSION_ID) return;
+            if (msg.type === 'STATE_UPDATE' && !canEdit()) {
+              applyRemoteData(msg.payload);
+            } else if (msg.type === 'LOCK_UPDATE') {
+              activeEditorLock = msg.payload;
+              if (isEditor && isLockedByOther()) {
+                isEditor = false;
+                stopHeartbeat();
+                showToast('Another tab took over Editor Lock. Switched to Viewer Mode.', 'warning');
+              }
+              updateRoleUI();
+            }
+          };
+        } catch (e) {}
+      }
+
+      const url = getFirebaseEndpoint('');
+      if (!url) {
+        firebaseConnected = false;
+        updateSyncUI();
+        return;
+      }
+
+      fetchCloudSnapshot();
+
+      // Try real-time SSE stream via Firebase REST EventSource
+      if (typeof EventSource !== 'undefined') {
+        try {
+          const es = new EventSource(url);
+          syncEventSource = es;
+          es.addEventListener('put', (e) => {
+            firebaseConnected = true;
+            try {
+              const parsed = JSON.parse(e.data);
+              if (parsed.path === '/' && parsed.data) {
+                if (parsed.data.editorLock !== undefined) activeEditorLock = parsed.data.editorLock;
+                if (parsed.data.data && !canEdit()) applyRemoteData(parsed.data.data);
+              } else if (parsed.path === '/data' && parsed.data && !canEdit()) {
+                applyRemoteData(parsed.data);
+              } else if (parsed.path === '/editorLock') {
+                activeEditorLock = parsed.data;
+                if (isEditor && isLockedByOther()) {
+                  isEditor = false;
+                  stopHeartbeat();
+                  showToast('Editor lock taken over. Switched to Viewer Mode.', 'warning');
+                }
+              }
+            } catch (err) {}
+            updateSyncUI();
+            updateRoleUI();
+          });
+          es.onerror = () => {
+            firebaseConnected = false;
+            updateSyncUI();
+          };
+        } catch (e) {}
+      }
+
+      // Lightweight fallback poll every 3s in case SSE is blocked
+      pollTimer = setInterval(() => {
+        if (!canEdit()) fetchCloudSnapshot();
+      }, 3000);
+    }
+
+    function disconnectRealtimeSync() {
+      if (syncEventSource) {
+        try { syncEventSource.close(); } catch (e) {}
+        syncEventSource = null;
+      }
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    function startHeartbeat() {
+      stopHeartbeat();
+      const beat = () => {
+        if (!isEditor) return;
+        writeEditorLock({
+          sessionId: SESSION_ID,
+          label: syncConfig.operatorName || 'SMS Control Desk',
+          expiresAt: Date.now() + LOCK_TTL_MS
+        });
+      };
+      beat();
+      heartbeatTimer = setInterval(beat, HEARTBEAT_MS);
+    }
+
+    function stopHeartbeat() {
+      if (heartbeatTimer) {
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+    }
+
+    function updateSyncUI() {
+      const dot = document.getElementById('sync-dot');
+      const modalDot = document.getElementById('sync-modal-dot');
+      const modalStatus = document.getElementById('sync-modal-status');
+      const hasUrl = Boolean(syncConfig.firebaseUrl);
+      if (hasUrl && firebaseConnected) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        if (modalDot) modalDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+        if (modalStatus) modalStatus.textContent = 'Live Cloud Sync Connected (Multi-Screen Real-Time)';
+      } else if (hasUrl) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        if (modalDot) modalDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        if (modalStatus) modalStatus.textContent = 'Connecting to Firebase URL... (Check URL / Rules)';
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        if (modalDot) modalDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        if (modalStatus) modalStatus.textContent = 'Local Mode (Same-PC Browser Tabs Synced)';
+      }
+    }
+
+    function updateRoleUI() {
+      const roleBadge = document.getElementById('role-badge');
+      const roleLabel = document.getElementById('role-label');
+      const roleIcon = document.getElementById('role-icon');
+      const lockBtn = document.getElementById('btn-editor-lock');
+      const lockLabel = document.getElementById('lock-btn-label');
+      const lockIcon = document.getElementById('lock-btn-icon');
+      const viewerBanner = document.getElementById('viewer-banner');
+      const activeEditorPill = document.getElementById('active-editor-pill');
+      const entrySec = document.getElementById('entry-section');
+
+      if (canEdit()) {
+        roleBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-extrabold border bg-emerald-100 text-emerald-900 border-emerald-400 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-700';
+        roleLabel.textContent = 'EDITOR';
+        roleIcon.setAttribute('data-lucide', 'pencil');
+        lockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold shadow-2xs cursor-pointer transition';
+        lockLabel.textContent = 'Lock View';
+        lockIcon.setAttribute('data-lucide', 'lock');
+        viewerBanner.classList.add('hidden');
+        if (!state.settings.displayMode) entrySec.classList.remove('hidden');
+      } else {
+        roleBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-extrabold border bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-700';
+        roleLabel.textContent = 'VIEWER';
+        roleIcon.setAttribute('data-lucide', 'eye');
+        lockBtn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-2xs cursor-pointer transition';
+        lockLabel.textContent = 'Unlock Edit';
+        lockIcon.setAttribute('data-lucide', 'lock-open');
+        viewerBanner.classList.remove('hidden');
+        entrySec.classList.add('hidden');
+        if (isLockActive(activeEditorLock)) {
+          activeEditorPill.textContent = `Active Editor: ${activeEditorLock.label || 'Desk 1'}`;
+        } else {
+          activeEditorPill.textContent = 'No active editor';
+        }
+      }
+
+      // Toggle disabled styling on edit-only controls in Master tab & Archive
+      const editOnlyIds = ['btn-reset-master', 'btn-clear-archive'];
+      editOnlyIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !canEdit());
+      });
+      const addGradeForm = document.getElementById('form-add-grade');
+      if (addGradeForm) addGradeForm.classList.toggle('hidden', !canEdit());
+      const addRouteForm = document.getElementById('form-add-route');
+      if (addRouteForm) addRouteForm.classList.toggle('hidden', !canEdit());
+    }
 
     function loadState() {
       try {
@@ -583,6 +1038,7 @@
       } catch (e) {
         updateSaveStatus('Storage unavailable — export Excel', false);
       }
+      pushStateToCloud();
     }
 
     function updateSaveStatus(text, ok) {
@@ -878,6 +1334,7 @@
         LF1: h => h.route.toUpperCase().includes('LF1'),
         LF2: h => h.route.toUpperCase().includes('LF2'),
         RH: h => h.route.toUpperCase().includes('RH'),
+        CASOB: h => h.route.toUpperCase().includes('CASOB'),
         C1: h => getCasterFromRoute(h.route) === 'C1',
         C2: h => getCasterFromRoute(h.route) === 'C2',
         C3: h => getCasterFromRoute(h.route) === 'C3'
@@ -1066,6 +1523,8 @@
     function renderAll() {
       applyThemeAndMode();
       applyMainTab();
+      updateRoleUI();
+      updateSyncUI();
       refreshMasterDropdowns();
       renderQueuesAndSummary();
       renderRouteBoardTable();
@@ -1079,6 +1538,7 @@
     }
 
     function completeHeatCasting(heatIdKey, castingStartTime) {
+      if (!requireEditor()) return;
       const timeVal = String(castingStartTime || '').trim();
       if (!timeVal) {
         showToast('Enter Casting Start Time first to remove this heat.', 'warning');
@@ -1125,6 +1585,7 @@
     // Form submit
     document.getElementById('heat-entry-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!requireEditor()) return;
       const vessel = document.getElementById('input-vessel').value.trim();
       const heatId = applyVesselPrefix(document.getElementById('input-heat-id').value, vessel);
       const grade = document.getElementById('input-grade').value.trim().toUpperCase();
@@ -1166,10 +1627,16 @@
         showToast(`Added Heat ${heatId} (${grade} • ${formatRouteWithSeq(route, seqNo)}).`, 'success');
       }
 
-      document.getElementById('input-heat-id').value = '';
-      document.getElementById('input-seq').value = String(seqNo + 1);
-      document.getElementById('input-heat-id').focus();
       renderAll();
+      const heatEl = document.getElementById('input-heat-id');
+      const seqEl = document.getElementById('input-seq');
+      heatEl.value = '';
+      seqEl.value = '';
+      setTimeout(() => {
+        heatEl.value = '';
+        seqEl.value = '';
+        heatEl.focus();
+      }, 0);
     });
 
     function startEditHeat(id) {
@@ -1192,6 +1659,7 @@
       document.getElementById('btn-add-label').textContent = 'Add Heat';
       document.getElementById('btn-cancel-edit').classList.add('hidden');
       document.getElementById('input-heat-id').value = '';
+      document.getElementById('input-seq').value = '';
     }
 
     // Multi-sheet Excel export
@@ -1437,6 +1905,7 @@
     document.getElementById('btn-export-csv').addEventListener('click', exportArchiveCSV);
 
     document.getElementById('input-import-file').addEventListener('change', (e) => {
+      if (!requireEditor()) { e.target.value = ''; return; }
       handleImportFile(e.target.files[0]);
       e.target.value = '';
     });
@@ -1510,6 +1979,7 @@
     document.getElementById('caster-summary-tbody').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
+      if (!requireEditor()) return;
       const c = btn.dataset.caster;
       const delta = btn.dataset.action === 'seq-inc' ? 1 : -1;
       state.casterSeq[c] = Math.max(0, (Number(state.casterSeq[c]) || 0) + delta);
@@ -1519,6 +1989,7 @@
 
     document.getElementById('caster-summary-tbody').addEventListener('change', (e) => {
       if (e.target.matches('input[data-seq-input]')) {
+        if (!requireEditor()) { renderQueuesAndSummary(); return; }
         const c = e.target.dataset.seqInput;
         state.casterSeq[c] = Math.max(0, Number(e.target.value) || 0);
         saveState();
@@ -1540,8 +2011,10 @@
         const input = document.querySelector(`input[data-row-time="${CSS.escape(id)}"]`);
         completeHeatCasting(id, input ? input.value : '');
       } else if (action === 'edit-active') {
+        if (!requireEditor()) return;
         startEditHeat(id);
       } else if (action === 'delete-active') {
+        if (!requireEditor()) return;
         const heat = state.activePlan.find(h => h.id === id);
         if (!heat) return;
         openConfirmModal(
@@ -1572,6 +2045,7 @@
       const id = btn.dataset.id;
 
       if (action === 'restore-archive') {
+        if (!requireEditor()) return;
         const idx = state.savedHeats.findIndex(h => h.id === id);
         if (idx === -1) return;
         const h = state.savedHeats.splice(idx, 1)[0];
@@ -1590,6 +2064,7 @@
         renderAll();
         showToast(`Restored Heat ${h.heatId} back to Active Plan.`, 'success');
       } else if (action === 'delete-archive') {
+        if (!requireEditor()) return;
         const h = state.savedHeats.find(x => x.id === id);
         if (!h) return;
         openConfirmModal(
@@ -1607,6 +2082,7 @@
 
     document.getElementById('archive-tbody').addEventListener('change', (e) => {
       if (e.target.matches('input[data-archive-time]')) {
+        if (!requireEditor()) { renderArchiveTable(); return; }
         const id = e.target.dataset.archiveTime;
         const h = state.savedHeats.find(x => x.id === id);
         if (h) {
@@ -1632,6 +2108,7 @@
     // Master Tab: Add Grade
     document.getElementById('form-add-grade').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!requireEditor()) return;
       const input = document.getElementById('input-new-grade');
       const val = input.value.trim().toUpperCase();
       if (!val) return;
@@ -1650,6 +2127,7 @@
     // Master Tab: Add Route
     document.getElementById('form-add-route').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!requireEditor()) return;
       const input = document.getElementById('input-new-route');
       const caster = document.getElementById('select-new-route-caster').value;
       let raw = input.value.trim().toUpperCase().replace(/\s+/g, ' ');
@@ -1681,6 +2159,7 @@
     document.getElementById('master-grades-list').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action="remove-grade"]');
       if (!btn) return;
+      if (!requireEditor()) return;
       const val = btn.dataset.value;
       state.masterGrades = state.masterGrades.filter(g => g !== val);
       saveState();
@@ -1698,6 +2177,7 @@
     document.getElementById('master-routes-list').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action="remove-route"]');
       if (!btn) return;
+      if (!requireEditor()) return;
       const val = btn.dataset.value;
       state.masterRoutes = state.masterRoutes.filter(r => r !== val);
       saveState();
@@ -1727,8 +2207,157 @@
       );
     });
 
+    // Editor Lock / PIN Modal Handlers
+    document.getElementById('btn-editor-lock').addEventListener('click', () => {
+      if (canEdit()) {
+        isEditor = false;
+        stopHeartbeat();
+        writeEditorLock(null);
+        renderAll();
+        showToast('Switched to Read-Only Viewer Mode. Editor lock released.', 'info');
+        return;
+      }
+      const warn = document.getElementById('pin-lock-warning');
+      const wrap = document.getElementById('force-takeover-wrap');
+      document.getElementById('chk-force-takeover').checked = false;
+      document.getElementById('input-editor-name').value = syncConfig.operatorName || 'SMS Control Desk';
+      document.getElementById('input-editor-pin').value = '';
+      if (isLockedByOther()) {
+        warn.textContent = `Currently locked by "${activeEditorLock.label || 'Another Desk'}". Only 1 editor should edit at a time.`;
+        warn.classList.remove('hidden');
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+      } else {
+        warn.classList.add('hidden');
+        wrap.classList.add('hidden');
+        wrap.classList.remove('flex');
+      }
+      document.getElementById('pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-editor-pin').focus(), 50);
+    });
+
+    const closePinModal = () => document.getElementById('pin-modal').classList.add('hidden');
+    document.getElementById('pin-close').addEventListener('click', closePinModal);
+    document.getElementById('pin-cancel').addEventListener('click', closePinModal);
+
+    document.getElementById('pin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const enteredPin = document.getElementById('input-editor-pin').value.trim();
+      const expectedPin = String(syncConfig.editorPin || DEFAULT_EDITOR_PIN);
+      if (enteredPin !== expectedPin) {
+        showToast('Incorrect Editor PIN.', 'error');
+        return;
+      }
+      if (isLockedByOther() && !document.getElementById('chk-force-takeover').checked) {
+        showToast('Tick "Force-takeover lock" if you want to take editing control.', 'warning');
+        return;
+      }
+      syncConfig.operatorName = document.getElementById('input-editor-name').value.trim() || 'SMS Control Desk';
+      saveSyncConfig();
+      isEditor = true;
+      startHeartbeat();
+      closePinModal();
+      renderAll();
+      showToast(`Editor Mode unlocked (${syncConfig.operatorName}). All edits sync live!`, 'success');
+    });
+
+    // Live Sync Settings Modal Handlers
+    const closeSyncModal = () => document.getElementById('sync-modal').classList.add('hidden');
+    document.getElementById('btn-open-sync').addEventListener('click', () => {
+      document.getElementById('input-firebase-url').value = syncConfig.firebaseUrl || '';
+      document.getElementById('input-firebase-auth').value = syncConfig.authToken || '';
+      document.getElementById('input-settings-pin').value = '';
+      updateSyncUI();
+      document.getElementById('sync-modal').classList.remove('hidden');
+    });
+    document.getElementById('sync-close').addEventListener('click', closeSyncModal);
+
+    document.getElementById('sync-settings-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      syncConfig.firebaseUrl = document.getElementById('input-firebase-url').value.trim().replace(/\/+$/, '');
+      syncConfig.authToken = document.getElementById('input-firebase-auth').value.trim();
+      const newPin = document.getElementById('input-settings-pin').value.trim();
+      if (newPin) {
+        if (!canEdit()) {
+          showToast('Unlock Editor Mode first to change the Editor PIN.', 'warning');
+          return;
+        }
+        syncConfig.editorPin = newPin;
+      }
+      saveSyncConfig();
+      connectRealtimeSync();
+      if (canEdit()) pushStateToCloud();
+      closeSyncModal();
+      showToast(syncConfig.firebaseUrl ? 'Saved Firebase URL & connecting live sync...' : 'Saved settings (Local Mode).', 'success');
+    });
+
+    document.getElementById('btn-disconnect-sync').addEventListener('click', () => {
+      syncConfig.firebaseUrl = '';
+      syncConfig.authToken = '';
+      saveSyncConfig();
+      disconnectRealtimeSync();
+      firebaseConnected = false;
+      updateSyncUI();
+      closeSyncModal();
+      showToast('Disconnected cloud sync. Switched to Local Mode.', 'info');
+    });
+
+    document.getElementById('btn-copy-viewer-link').addEventListener('click', () => {
+      const baseUrl = window.location.href.split('?')[0];
+      const shareUrl = syncConfig.firebaseUrl
+        ? `${baseUrl}?db=${encodeURIComponent(syncConfig.firebaseUrl)}`
+        : baseUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => showToast('Viewer link copied!', 'success')).catch(() => showToast(shareUrl, 'info'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Viewer link copied!', 'success'); } catch (err) { showToast(shareUrl, 'info'); }
+        document.body.removeChild(ta);
+      }
+    });
+
+    document.getElementById('btn-copy-rules').addEventListener('click', () => {
+      const rules = JSON.stringify({
+        rules: {
+          tsk_sms_route_display: {
+            ".read": true,
+            ".write": "auth != null"
+          }
+        }
+      }, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rules).then(() => showToast('Firebase rules snippet copied!', 'success'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = rules;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Firebase rules snippet copied!', 'success'); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+
+    // Release editor lock when closing tab
+    window.addEventListener('beforeunload', () => {
+      if (isEditor) {
+        stopHeartbeat();
+        writeEditorLock(null);
+      }
+    });
+
+    // Same-PC fallback storage event listener
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue && !canEdit()) {
+        try { applyRemoteData(JSON.parse(e.newValue)); } catch (err) {}
+      }
+    });
+
     initMasterInputs();
     renderAll();
+    connectRealtimeSync();
   </script>
 </body>
 </html>
